@@ -37,8 +37,15 @@
     border-radius: 4px;
     box-shadow: 0 0 30px rgba(0,0,0,.8);
   }
+  #gameWrapper {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+  }
   #overlay {
     position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    line-height: normal;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -73,7 +80,7 @@
     <span>生命 <b id="lives">3</b></span>
     <span>剩余敌人 <b id="enemiesLeft">0</b></span>
   </div>
-  <div style="position:relative;">
+  <div id="gameWrapper">
     <canvas id="game" width="624" height="624"></canvas>
     <div id="overlay">
       <h2 id="overlayTitle">坦克大战</h2>
@@ -478,14 +485,8 @@
     if (text) overlayText.innerHTML = text;
     if (btn) startBtn.textContent = btn;
     overlay.classList.remove("hidden");
-    fitOverlay();
   }
   function hideOverlay() { overlay.classList.add("hidden"); }
-  function fitOverlay() {
-    const r = canvas.getBoundingClientRect();
-    overlay.style.width = canvas.width + "px";
-    overlay.style.height = canvas.height + "px";
-  }
 
   function updateHUD() {
     document.getElementById("level").textContent = level;
@@ -594,7 +595,6 @@
     drawMap(true); // 草丛盖在坦克上面
   }
 
-  fitOverlay();
   requestAnimationFrame(loop);
 })();
 </script>
